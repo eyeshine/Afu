@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPS LCD 光學設計專業工作室 | 醫療與專業顯示解決方案</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0047AB;
+            --secondary-cyan: #00B4D8;
+            --dark-bg: #0a0e14;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--secondary-cyan);
+            box-shadow: 0 8px 32px 0 rgba(0, 180, 216, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00B4D8, #90E0EF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--secondary-cyan);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        section {
+            padding: 5rem 1rem;
+        }
+
+        /* 隱藏原生滾動條 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-cyan);
+        }
+
+        #notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 glass-card rounded-none border-t-0 border-l-0 border-r-0 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold gradient-text tracking-wider">OPTICS STUDIO</div>
+        <div class="hidden md:flex space-x-8">
+            <a href="#hero" class="nav-link">首頁</a>
+            <a href="#expertise" class="nav-link">技術實力</a>
+            <a href="#achievements" class="nav-link">成功案例</a>
+            <a href="#storage" class="nav-link">雲端空間</a>
+            <button id="loginBtn" class="bg-blue-600 hover:bg-blue-700 px-4 py-1 rounded text-sm transition">
+                <i class="fas fa-user-shield mr-2"></i>管理登入
+            </button>
+        </div>
+        <div class="md:hidden">
+            <i class="fas fa-bars text-2xl"></i>
+        </div>
+    </nav>
+
+    <!-- 提示框 -->
+    <div id="notification" class="glass-card px-6 py-3 border-l-4 border-l-blue-500 shadow-xl">
+        <span id="notifMessage"></span>
+    </div>
+
+    <!-- 首頁區塊 -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center pt-20">
+        <div class="max-w-4xl px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">IPS LCD <span class="gradient-text">光學設計之巔</span></h1>
+            <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                專注於醫療影像與專業顯示器領域。從 MiniLED 區域調光演算法到 8K 超高解析度校正，
+                我們提供與 SONY、BARCO、EIZO 同等級的極致影像解決方案。
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#expertise" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold transition">探索技術</a>
+                <a href="#storage" class="border border-blue-500 text-blue-400 hover:bg-blue-500/10 px-8 py-3 rounded-full font-bold transition">檔案中心</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技術實力區塊 -->
+    <section id="expertise" class="bg-black/40">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">核心技術優勢</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8">
+                    <div class="text-blue-500 text-4xl mb-4"><i class="fas fa-microchip"></i></div>
+                    <h3 class="text-xl font-bold mb-3">MiniLED & 演算法</h3>
+                    <p class="text-gray-400">開發類似 SONY X-Master Drive 的精準動態背光控制演算法，大幅提升對比度並減少光暈效應（Halos）。</p>
+                </div>
+                <div class="glass-card p-8">
+                    <div class="text-blue-500 text-4xl mb-4"><i class="fas fa-stethoscope"></i></div>
+                    <h3 class="text-xl font-bold mb-3">醫療影像校正</h3>
+                    <p class="text-gray-400">符合 DICOM Part 14 標準，專為 BARCO、EIZO 等級醫療顯示器提供灰階校正與均勻度補償設計。</p>
+                </div>
+                <div class="glass-card p-8">
+                    <div class="text-blue-500 text-4xl mb-4"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="text-xl font-bold mb-3">次世代技術研發</h3>
+                    <p class="text-gray-400">涵蓋 MicroLED 巨量轉移光學補償、OLED 真黑場調校以及極薄型光學背光模組設計服務。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功案例區塊 -->
+    <section id="achievements">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-4 text-center">專業成就</h2>
+            <p class="text-center text-gray-500 mb-12">我們協助全球客戶在顯示技術上取得領先地位</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-500/20 p-3 rounded-lg"><i class="fas fa-check text-blue-400"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">專業色彩管理</h4>
+                            <p class="text-gray-400">實現 99% AdobeRGB 與 DCI-P3 色域覆蓋率的極致精準度。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-500/20 p-3 rounded-lg"><i class="fas fa-check text-blue-400"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">動態響應優化</h4>
+                            <p class="text-gray-400">針對高刷新率 IPS 面板開發 Overdrive 演算法，消除殘影。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-500/20 p-3 rounded-lg"><i class="fas fa-check text-blue-400"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">全方位諮詢服務</h4>
+                            <p class="text-gray-400">提供從光學架構設計、樣機測試到量產導入的一站式顧問。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-4 aspect-video flex items-center justify-center border-dashed border-2">
+                    <div class="text-center">
+                        <i class="fas fa-project-diagram text-6xl text-blue-500/30 mb-4"></i>
+                        <p class="text-gray-500 italic">互動式光學模型模擬示意 (Interactive Simulation)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 檔案空間區塊 -->
+    <section id="storage" class="bg-black/20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">雲端協作空間</h2>
+                    <p class="text-gray-400">安全、專業、即時的技術檔案交換平台</p>
+                </div>
+                <div id="adminBadge" class="hidden bg-red-900/30 text-red-400 px-4 py-1 rounded-full border border-red-500/30 text-sm">
+                    <i class="fas fa-user-cog mr-2"></i>管理員模式
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 上傳區 -->
+                <div class="glass-card p-6 flex flex-col">
+                    <h3 class="font-bold mb-4 flex items-center"><i class="fas fa-cloud-upload-alt mr-2 text-blue-400"></i>檔案上傳</h3>
+                    <div id="dropZone" class="flex-1 border-2 border-dashed border-gray-600 rounded-lg flex flex-col items-center justify-center p-8 hover:border-blue-500 transition cursor-pointer">
+                        <i class="fas fa-file-export text-4xl text-gray-600 mb-4"></i>
+                        <p class="text-sm text-gray-500 text-center">拖放檔案至此或點擊選取</p>
+                        <input type="file" id="fileInput" class="hidden">
+                    </div>
+                    <div id="uploadProgress" class="mt-4 hidden">
+                        <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
+                            <div id="progressBar" class="bg-blue-500 h-full w-0"></div>
+                        </div>
+                        <p class="text-xs mt-2 text-gray-400">正在處理檔案...</p>
+                    </div>
+                </div>
+
+                <!-- 檔案列表 -->
+                <div class="lg:col-span-2 glass-card p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold flex items-center"><i class="fas fa-folder-open mr-2 text-blue-400"></i>當前目錄</h3>
+                        <div class="text-xs text-gray-500">
+                            所有上傳檔案將存儲於公共協作區
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="text-gray-500 border-b border-gray-800">
+                                    <th class="pb-3 font-medium">檔名</th>
+                                    <th class="pb-3 font-medium">大小</th>
+                                    <th class="pb-3 font-medium">日期</th>
+                                    <th class="pb-3 font-medium text-right">動作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fileListBody">
+                                <!-- 動態填充檔案內容 -->
+                                <tr>
+                                    <td colspan="4" class="py-12 text-center text-gray-600">
+                                        尚未連接資料庫或尚無檔案。
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="py-12 border-t border-gray-900 text-center text-gray-500 text-sm">
+        <p>&copy; 2025 OPTICS STUDIO Design House. All Rights Reserved.</p>
+        <p class="mt-2">專注於高端 LCD / OLED / MiniLED / MicroLED 光學解決方案</p>
+    </footer>
+
+    <!-- 登入 Modal -->
+    <div id="loginModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden">
+        <div class="glass-card w-full max-w-md p-8 relative">
+            <button id="closeLogin" class="absolute top-4 right-4 text-gray-500 hover:text-white"><i class="fas fa-times"></i></button>
+            <h2 class="text-2xl font-bold mb-6 text-center">管理員登入</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">電子信箱</label>
+                    <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">密碼</label>
+                    <input type="password" id="password" class="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 focus:border-blue-500 outline-none">
+                </div>
+                <button id="doLogin" class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded font-bold transition">登入管理後台</button>
+                <p class="text-xs text-center text-gray-600 mt-4">注意：此區域僅限工作室員工與管理員進入</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Modular) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase 配置 (請將此處替換為您的實際 Firebase Config)
+        // 您可以在 Firebase Console 建立專案並獲取這些資訊
+        const firebaseConfig = {
+            apiKey: "", // 這裡會由環境變數或您的實際金鑰填充
+            authDomain: "optics-studio-demo.firebaseapp.com",
+            projectId: "optics-studio-demo",
+            storageBucket: "optics-studio-demo.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+
+        // 初始化 Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = "optics-studio-main";
+
+        let currentUser = null;
+
+        // UI 元素
+        const loginBtn = document.getElementById('loginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const doLogin = document.getElementById('doLogin');
+        const adminBadge = document.getElementById('adminBadge');
+        const fileListBody = document.getElementById('fileListBody');
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const progressBar = document.getElementById('progressBar');
+
+        // 通知函數
+        function showNotify(msg, isError = false) {
+            const notif = document.getElementById('notification');
+            const notifMsg = document.getElementById('notifMessage');
+            notifMsg.innerText = msg;
+            notif.style.display = 'block';
+            notif.className = `glass-card px-6 py-3 border-l-4 ${isError ? 'border-l-red-500' : 'border-l-blue-500'} shadow-xl`;
+            setTimeout(() => { notif.style.display = 'none'; }, 3000);
+        }
+
+        // --- 認證邏輯 ---
+        loginBtn.onclick = () => {
+            if (currentUser) {
+                signOut(auth).then(() => showNotify("已成功登出"));
+            } else {
+                loginModal.classList.remove('hidden');
+            }
+        };
+
+        closeLogin.onclick = () => loginModal.classList.add('hidden');
+
+        doLogin.onclick = async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                loginModal.classList.add('hidden');
+                showNotify("歡迎回來，管理員");
+            } catch (error) {
+                showNotify("登入失敗: " + error.message, true);
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                loginBtn.innerHTML = '<i class="fas fa-sign-out-alt mr-2"></i>登出';
+                adminBadge.classList.remove('hidden');
+            } else {
+                loginBtn.innerHTML = '<i class="fas fa-user-shield mr-2"></i>管理登入';
+                adminBadge.classList.add('hidden');
+            }
+            fetchFiles(); // 重新讀取檔案列表以反映管理員權限
+        });
+
+        // --- 檔案管理邏輯 (模擬 Firebase 儲存行為透過 Firestore) ---
+        // 註：在 Vercel 部署中，通常建議結合 Firebase Storage 處理實體檔案。
+        // 此處演示 metadata 管理。
+
+        async function fetchFiles() {
+            const q = collection(db, 'artifacts', appId, 'public', 'data', 'files');
+            onSnapshot(q, (snapshot) => {
+                fileListBody.innerHTML = '';
+                if (snapshot.empty) {
+                    fileListBody.innerHTML = '<tr><td colspan="4" class="py-12 text-center text-gray-600">目前沒有檔案。</td></tr>';
+                    return;
+                }
+                snapshot.forEach((docSnap) => {
+                    const f = docSnap.data();
+                    const id = docSnap.id;
+                    const row = document.createElement('tr');
+                    row.className = "border-b border-gray-800/50 hover:bg-white/5 transition";
+                    row.innerHTML = `
+                        <td class="py-4 flex items-center">
+                            <i class="fas ${getFileIcon(f.type)} mr-3 text-gray-500"></i>
+                            <span class="font-medium">${f.name}</span>
+                        </td>
+                        <td class="py-4 text-gray-400 text-sm">${f.size}</td>
+                        <td class="py-4 text-gray-400 text-sm">${f.date || 'N/A'}</td>
+                        <td class="py-4 text-right">
+                            <button class="text-blue-400 hover:text-blue-300 mr-4" onclick="window.mockDownload('${f.name}')">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            ${currentUser ? `<button class="text-red-500 hover:text-red-400" onclick="window.deleteFile('${id}')">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>` : ''}
+                        </td>
+                    `;
+                    fileListBody.appendChild(row);
+                });
+            }, (err) => {
+                console.error("Firestore 錯誤:", err);
+            });
+        }
+
+        function getFileIcon(type) {
+            if (type.includes('image')) return 'fa-file-image';
+            if (type.includes('pdf')) return 'fa-file-pdf';
+            if (type.includes('word')) return 'fa-file-word';
+            return 'fa-file-alt';
+        }
+
+        // 上傳觸發
+        dropZone.onclick = () => fileInput.click();
+        fileInput.onchange = (e) => handleFiles(e.target.files);
+        
+        async function handleFiles(files) {
+            if (files.length === 0) return;
+            const file = files[0];
+            
+            uploadProgress.classList.remove('hidden');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeUpload(file);
+                }
+            }, 100);
+        }
+
+        async function completeUpload(file) {
+            try {
+                // 儲存中繼資料到 Firestore
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'files'), {
+                    name: file.name,
+                    size: (file.size / 1024).toFixed(1) + ' KB',
+                    type: file.type,
+                    date: new Date().toLocaleDateString(),
+                    timestamp: serverTimestamp()
+                });
+                showNotify("檔案上傳成功");
+            } catch (e) {
+                showNotify("上傳失敗: " + e.message, true);
+            } finally {
+                uploadProgress.classList.add('hidden');
+                progressBar.style.width = '0%';
+            }
+        }
+
+        // 全域函數供 HTML 呼叫
+        window.deleteFile = async (id) => {
+            if (!currentUser) return;
+            if (confirm("確定要刪除此檔案嗎？")) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'files', id));
+                showNotify("檔案已刪除");
+            }
+        };
+
+        window.mockDownload = (name) => {
+            showNotify(`正在準備下載: ${name}...`);
+            // 實際環境中這會是下載連結
+        };
+
+        // 滑鼠拖放效果
+        dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('border-blue-500'); };
+        dropZone.ondragleave = () => { dropZone.classList.remove('border-blue-500'); };
+        dropZone.ondrop = (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-blue-500');
+            handleFiles(e.dataTransfer.files);
+        };
+
+    </script>
+</body>
+</html>
+
+
